@@ -1,0 +1,17 @@
+﻿page { background: #0a0e1a; margin:0; padding:0; overflow:hidden; }
+.full-canvas { width:100%; height:100vh; position:fixed; inset:0; z-index:1; }
+.game-wrap { width:100%; height:100vh; position:relative; overflow:hidden; }
+.top-bar { position:fixed; top:0; left:0; right:0; height:100rpx; z-index:10; background:linear-gradient(180deg,rgba(10,14,26,0.9),transparent); display:flex; align-items:flex-end; justify-content:space-between; padding:0 24rpx 16rpx; }
+.top-title { color:#fff; font-size:26rpx; font-weight:700; }
+.top-count { color:#6c8cff; font-size:22rpx; }
+.defend-bar { height:110rpx; }
+.back-btn { position:fixed; top:60rpx; left:24rpx; z-index:11; width:56rpx; height:56rpx; border-radius:28rpx; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; font-size:28rpx; color:#fff; }
+.start-btn { position:fixed; bottom:180rpx; left:50%; transform:translateX(-50%); z-index:11; background:linear-gradient(135deg,#10b981,#059669); border-radius:40rpx; color:#fff; font-size:26rpx; font-weight:700; padding:16rpx 40rpx; text-align:center; box-shadow:0 4rpx 20rpx rgba(16,185,129,0.4); }
+.bottom-bar { position:fixed; bottom:24rpx; left:16rpx; right:16rpx; z-index:10; background:rgba(20,25,45,0.95); border-radius:16rpx; border:1rpx solid rgba(108,140,255,0.15); padding:12rpx; display:flex; justify-content:space-around; }
+.mod-item { display:flex; flex-direction:column; align-items:center; gap:4rpx; padding:6rpx 12rpx; border-radius:10rpx; }
+.mod-active { background:rgba(108,140,255,0.2); border:1rpx solid rgba(108,140,255,0.4); }
+.mod-icon { font-size:32rpx; }
+.mod-name { font-size:18rpx; color:#94a3b8; }
+.overlay { position:fixed; inset:0; z-index:20; background:rgba(0,0,0,0.8); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.btn-primary { background:linear-gradient(135deg,#6c8cff,#a855f7); border-radius:40rpx; color:#fff; font-size:26rpx; font-weight:700; padding:14rpx 40rpx; text-align:center; }
+.btn-secondary { background:rgba(255,255,255,0.1); border:1rpx solid rgba(255,255,255,0.2); border-radius:40rpx; color:#94a3b8; font-size:26rpx; padding:14rpx 40rpx; text-align:center; }

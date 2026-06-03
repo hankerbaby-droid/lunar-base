@@ -1,0 +1,42 @@
+﻿<view class="game-wrap">
+  <canvas type="2d" id="gameCanvas" class="full-canvas" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd"></canvas>
+
+  <view wx:if="{{gamePhase == 'build'}}" class="top-bar">
+    <text class="top-title">基地建造</text>
+    <text class="top-count">已放置 {{placedCount}} 个</text>
+  </view>
+
+  <view wx:if="{{gamePhase == 'defend'}}" class="top-bar defend-bar">
+    <text class="top-title" style="color:#ff6b6b;">抵御小行星</text>
+    <view style="display:flex;gap:20rpx;">
+      <text style="color:#6c8cff;font-size:22rpx;">波次 {{wave}}</text>
+      <text style="color:#ffd700;font-size:22rpx;">{{score}}分</text>
+    </view>
+  </view>
+
+  <view class="back-btn" bindtap="goBack">&lt;</view>
+
+  <view wx:if="{{gamePhase == 'build' && placedCount > 0}}" class="start-btn" bindtap="startDefense">完成建造，抵御小行星</view>
+
+  <view wx:if="{{gamePhase == 'build'}}" class="bottom-bar">
+    <view wx:for="{{modules}}" wx:key="id" class="mod-item {{selectedModule == item.id ? 'mod-active' : ''}}" bindtap="selectModule" data-id="{{item.id}}">
+      <text class="mod-icon">{{item.icon}}</text>
+      <text class="mod-name">{{item.name}}</text>
+    </view>
+    <view class="mod-item" bindtap="undoLast">
+      <text class="mod-icon" style="font-size:28rpx;">撤销</text>
+    </view>
+  </view>
+
+  <view wx:if="{{gamePhase == 'gameover'}}" class="overlay">
+    <text style="font-size:60rpx;display:block;text-align:center;">GAME OVER</text>
+    <text style="font-size:36rpx;color:#ff6b6b;display:block;text-align:center;margin-top:16rpx;">基地被摧毁</text>
+    <text style="font-size:28rpx;color:#94a3b8;display:block;text-align:center;margin-top:12rpx;">坚守到第 {{wave}} 波</text>
+    <text style="font-size:32rpx;color:#ffd700;display:block;text-align:center;margin-top:12rpx;">{{score}} 分</text>
+    <text style="font-size:24rpx;color:#64748b;display:block;text-align:center;margin-top:8rpx;">{{survivedCount}} / {{totalCount}} 模块幸存</text>
+    <view style="display:flex;justify-content:center;gap:24rpx;margin-top:32rpx;">
+      <view class="btn-primary" bindtap="restartGame">再来一次</view>
+      <view class="btn-secondary" bindtap="goBack">退出</view>
+    </view>
+  </view>
+</view>

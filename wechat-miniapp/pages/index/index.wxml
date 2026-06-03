@@ -1,0 +1,182 @@
+<view class="navbar {{navbarScrolled ? 'scrolled' : ''}}">
+  <view class="nav-inner">
+    <view class="nav-logo">
+      <text class="logo-moon">🌙</text>
+      <text class="logo-text">月球基地</text>
+    </view>
+    <view class="nav-toggle {{menuOpen ? 'active' : ''}}" bindtap="toggleMenu">
+      <view class="toggle-line"></view>
+      <view class="toggle-line"></view>
+      <view class="toggle-line"></view>
+    </view>
+  </view>
+</view>
+<view class="menu-overlay {{menuOpen ? 'show' : ''}}" bindtap="toggleMenu"></view>
+<view class="dropdown-menu {{menuOpen ? 'show' : ''}}">
+  <view class="menu-item" bindtap="scrollTo" data-target="overview">基地概览</view>
+  <view class="menu-item" bindtap="scrollTo" data-target="panorama">全景展示</view>
+  <view class="menu-item" bindtap="scrollTo" data-target="facilities">核心设施</view>
+  <view class="menu-item" bindtap="scrollTo" data-target="media">影像记录</view>
+  <view class="menu-item" bindtap="scrollTo" data-target="timeline">建设历程</view>
+</view>
+<scroll-view class="main-scroll" scroll-y enhanced show-scrollbar="{{false}}" bindscroll="onPageScroll" id="scrollView">
+  <view class="hero" id="hero">
+    <image class="hero-bg" src="https://hankerbaby-droid.github.io/moon-base/assets/images/%E6%A6%82%E5%BF%B5%E5%9B%BE.png" mode="aspectFill" lazy-load binderror="onHeroError"></image>
+    <view class="hero-overlay"></view>
+    <view class="hero-content">
+      <view class="hero-badge">人类月球基地计划 · 2042</view>
+      <text class="hero-title">月球基地</text>
+      <text class="hero-subtitle">人类首个永久性月球科研基地，开启地外文明新篇章</text>
+      <view class="hero-stats">
+        <view class="stat-item">
+          <text class="stat-num">{{stats[0].display}}</text>
+          <text class="stat-unit">年</text>
+          <text class="stat-label">建设周期</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num">{{stats[1].display}}</text>
+          <text class="stat-unit">人</text>
+          <text class="stat-label">常驻人数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num">{{stats[2].display}}</text>
+          <text class="stat-unit">座</text>
+          <text class="stat-label">核心建筑</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num">{{stats[3].display}}</text>
+          <text class="stat-unit">MW</text>
+          <text class="stat-label">能源输出</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="section" id="overview">
+    <view class="section-header">
+      <text class="section-tag">ABOUT</text>
+      <text class="section-title">基地概览</text>
+      <text class="section-desc">人类首个综合性月球科研基地，集科研、居住、能源、交通于一体</text>
+    </view>
+    <view class="overview-grid">
+      <view class="overview-img-wrap">
+        <image class="overview-img" src="https://hankerbaby-droid.github.io/moon-base/assets/images/%E6%A6%82%E5%BF%B5%E5%9B%BE.png" mode="widthFix" lazy-load></image>
+        <text class="img-caption">月球基地 · 概念设计图</text>
+      </view>
+      <view class="overview-text">
+        <text class="overview-title">基地概况总览</text>
+        <text class="overview-p">月球基地是人类首个永久性月球科研基地，总占地面积约 2.3 平方公里，拥有 15 座核心建筑模块，可容纳超过 1200 名科研人员长期驻留，是人类迈向深空探索的重要里程碑。</text>
+        <text class="overview-p">基地核心区采用模块化设计，涵盖生命维持系统、能源中心、交通枢纽、生物实验舱等关键设施。整体能源供给达到 85 MW，基地生态系统循环率达 95%，实现资源自给自足的闭环运营模式。</text>
+        <view class="feature-list">
+          <view class="feature-item"><text class="feature-icon">+</text><text> 模块化设计，可扩展性强</text></view>
+          <view class="feature-item"><text class="feature-icon">+</text><text> 全封闭生态循环系统</text></view>
+          <view class="feature-item"><text class="feature-icon">+</text><text> 核聚变与太阳能双重供电</text></view>
+          <view class="feature-item"><text class="feature-icon">+</text><text> 地月高频通讯网络覆盖</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="section section-dark" id="panorama">
+    <view class="section-header">
+      <text class="section-tag">PANORAMA</text>
+      <text class="section-title">全景展示</text>
+      <text class="section-desc">360度沉浸式探索月球基地的每一个角落</text>
+    </view>
+    <view class="panorama-scroll-x">
+      <view class="panorama-item">
+        <image src="https://hankerbaby-droid.github.io/moon-base/assets/images/%E5%85%A8%E6%99%AF%E5%9B%BE.png" mode="aspectFill" lazy-load></image>
+        <view class="pano-label">全景图</view>
+      </view>
+      <view class="panorama-item">
+        <image src="https://hankerbaby-droid.github.io/moon-base/assets/images/%E6%A6%82%E5%BF%B5%E5%9B%BE.png" mode="aspectFill" lazy-load></image>
+        <view class="pano-label">基地概念图</view>
+      </view>
+      <view class="panorama-item">
+        <image src="https://hankerbaby-droid.github.io/moon-base/assets/images/%E5%A4%96%E6%99%AF%E5%B1%80%E9%83%A8.png" mode="aspectFill" lazy-load></image>
+        <view class="pano-label">基地外景</view>
+      </view>
+    </view>
+  </view>
+  <view class="section" id="facilities">
+    <view class="section-header">
+      <text class="section-tag">FACILITIES</text>
+      <text class="section-title">核心设施</text>
+      <text class="section-desc">六大核心模块支撑基地日常运营与科学研究</text>
+    </view>
+    <view class="facilities-grid">
+      <view class="facility-card" wx:for="{{facilities}}" wx:key="name">
+        <view class="card-img-wrap">
+          <image class="card-img" src="{{item.img}}" mode="aspectFill" lazy-load></image>
+          <text class="card-badge {{item.badgeClass}}">{{item.badge}}</text>
+        </view>
+        <view class="card-body">
+          <text class="card-title">{{item.name}}</text>
+          <text class="card-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="section section-dark" id="media">
+    <view class="section-header">
+      <text class="section-tag">MEDIA</text>
+      <text class="section-title">影像记录</text>
+      <text class="section-desc">通过影像资料了解月球基地的建设历程与科研成果</text>
+    </view>
+    <view class="media-grid">
+      <view class="media-card">
+        <image class="media-video-poster" src="{{mediaCurrentSrc}}" mode="aspectFill" lazy-load></image>
+        <view class="media-info">
+          <text class="media-tag">基地巡礼</text>
+          <text class="media-title">月球基地 · 影像集锦</text>
+          <text class="media-desc">从概念设计到建设完成，记录人类月球基地的每一个重要时刻</text>
+        </view>
+        <view class="media-dots">
+          <view wx:for="{{mediaImages}}" wx:key="*this" class="media-dot {{mediaIndex == index ? 'dot-active' : ''}}"></view>
+        </view>
+      </view>
+      <view class="media-card">
+        <image class="media-video-poster" src="{{mediaCurrentSrc2}}" mode="aspectFill" lazy-load></image>
+        <view class="media-info">
+          <text class="media-tag tag-tech">技术解析</text>
+          <text class="media-title">核心系统技术深度解读</text>
+          <text class="media-desc">从生命维持到能源供给，带你了解月球基地背后的尖端科技</text>
+        </view>
+        <view class="media-dots">
+          <view wx:for="{{mediaImages2}}" wx:key="*this" class="media-dot {{mediaIndex2 == index ? 'dot-active' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+    <text class="media-notice">更多影像资料持续更新中，敬请期待</text>
+  </view><view class="section" id="timeline">
+    <view class="section-header">
+      <text class="section-tag">TIMELINE</text>
+      <text class="section-title">建设历程</text>
+      <text class="section-desc">从构想到现实，见证人类征服月球的伟大征程</text>
+    </view>
+    <view class="timeline">
+      <view class="t-line"></view>
+      <view class="t-item" wx:for="{{timeline}}" wx:key="year">
+        <view class="t-dot"></view>
+        <view class="t-content">
+          <text class="t-year">{{item.year}}</text>
+          <text class="t-title">{{item.title}}</text>
+          <text class="t-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="section section-dark" id="arEntry">
+    <view class="section-header">
+      <text class="section-tag">🏗️ EXPERIENCE</text>
+      <text class="section-title">搭建月球基地</text>
+      <text class="section-desc">在月球表面搭建你的专属基地</text>
+    </view>
+    <view class="xr-entry-card" bindtap="goAR" style="border-color:rgba(16,185,129,0.3)">
+      <view class="xr-entry-icon" style="color:#10b981">AR</view>
+      <view class="xr-entry-text">
+        <text class="xr-entry-title" style="color:#f59e0b">开始建造</text>
+        <text class="xr-entry-desc">选择模块 点击拼接</text>
+      </view>
+      <text class="xr-entry-arrow">&gt;</text>
+    </view>
+  </view>
+  </scroll-view>

@@ -1,0 +1,31 @@
+<view class="page-3d">
+  <view class="back-btn" bindtap="goBack">
+    <text>&lt;</text>
+  </view>
+  <canvas type="2d" id="moonCanvas" class="moon-canvas" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd"></canvas>
+  <view class="title-overlay">
+    <text class="title-3d">月球基地 3D</text>
+  </view>
+  <view class="controls">
+    <view class="ctrl-btn {{autoRotate ? 'active' : ''}}" bindtap="toggleRotate">
+      <text>O</text>
+      <text class="ctrl-label">自转</text>
+    </view>
+    <view class="ctrl-indicator">
+      <text class="ctrl-hint">滑动旋转</text>
+    </view>
+    <view class="ctrl-btn" bindtap="resetView">
+      <text>R</text>
+      <text class="ctrl-label">复位</text>
+    </view>
+  </view>
+  <view class="info-overlay {{showInfo ? 'show' : ''}}">
+    <view class="info-card">
+      <text class="info-title">月球基地</text>
+      <text class="info-desc">坐落于南极沙克尔顿陨石坑边缘，15 个功能模块，1200 人常驻</text>
+      <view class="info-close" bindtap="toggleInfo">
+        <text>X</text>
+      </view>
+    </view>
+  </view>
+</view>

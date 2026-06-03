@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "3D 月球基地",
+  "navigationStyle": "custom",
+  "pageOrientation": "portrait",
+  "renderer": "webview"
+}

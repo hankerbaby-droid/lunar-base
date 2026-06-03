@@ -1,0 +1,18 @@
+{
+  "description": "月球基地 - 人类第二家园",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "minifyWXML": true
+  },
+  "compileType": "miniprogram",
+  "appid": "wxbb529c41f4cfdc53",
+  "projectname": "月球基地",
+  "condition": {}
+}
