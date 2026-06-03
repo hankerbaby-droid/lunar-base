@@ -266,20 +266,45 @@ document.addEventListener('DOMContentLoaded', () => {
           cell.dataset.r = r;
           cell.dataset.c = c;
 
-          cell.addEventListener('click', function() { handleClick(this); });
+          cell.addEventListener('mousedown', function(e) {
+            if (e.button === 0) game._leftDown = true;
+            if (e.button === 2) game._rightDown = true;
+            if (game._leftDown && game._rightDown) {
+              game._chording = true;
+              var r = parseInt(this.dataset.r), c = parseInt(this.dataset.c);
+              chord(r, c);
+            }
+          });
+          cell.addEventListener('mouseup', function(e) {
+            if (e.button === 0) game._leftDown = false;
+            if (e.button === 2) game._rightDown = false;
+            if (game._chording) {
+              game._chording = false;
+              return;
+            }
+          });
+          cell.addEventListener('mouseleave', function() {
+            if (game._leftDown && game._rightDown) {
+              game._chording = false;
+            }
+          });
+          cell.addEventListener('click', function(e) {
+            if (game._chording) { e.stopImmediatePropagation(); return; }
+            handleClick(this);
+          });
           cell.addEventListener('contextmenu', function(e) {
             e.preventDefault();
+            if (game._chording) return;
             handleRightClick(this);
           });
 
-          // 触摸长按插旗
           var longPressTimer = null;
           cell.addEventListener('touchstart', function(e) {
             var self = this;
             longPressTimer = setTimeout(function() {
               handleRightClick(self);
             }, 500);
-          });
+          }, { passive: true });
           cell.addEventListener('touchend', function() {
             clearTimeout(longPressTimer);
           });
@@ -425,6 +450,31 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+
+    function chord(r, c) {
+      if (game.gameOver) return;
+      var data = game.grid[r][c];
+      if (!data.revealed || data.adjacent === 0) return;
+
+      var flagCount = 0;
+      forEachNeighbor(r, c, function(nr, nc) {
+        if (game.grid[nr][nc].flagged) flagCount++;
+      });
+
+      if (flagCount === data.adjacent) {
+        forEachNeighbor(r, c, function(nr, nc) {
+          var nd = game.grid[nr][nc];
+          if (!nd.revealed && !nd.flagged) {
+            if (nd.mine) {
+              gameOver(false);
+              return;
+            }
+            reveal(nr, nc);
+          }
+        });
+        checkWin();
+      }
+    }
     function checkWin() {
       var totalSafe = game.rows * game.cols - game.totalMines;
       if (game.revealed >= totalSafe) {
@@ -464,4 +514,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (game.gridEl) updateCellSize();
     });
   })();
+
+
 
