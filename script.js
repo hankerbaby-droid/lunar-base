@@ -135,3 +135,333 @@ document.addEventListener('DOMContentLoaded', () => {
 
   console.log('[月球基地] \u9875\u9762\u521d\u59cb\u5316\u5b8c\u6210');
 });
+
+  // -------- 月面扫雷游戏 --------
+  (function() {
+    var LEVELS = {
+      easy:   { rows: 9,  cols: 9,  mines: 10 },
+      medium: { rows: 16, cols: 16, mines: 40 },
+      hard:   { rows: 16, cols: 30, mines: 99 }
+    };
+
+    var game = {
+      level: 'easy',
+      rows: 9, cols: 9, totalMines: 10,
+      grid: [],
+      revealed: 0,
+      flagCount: 0,
+      minesRemaining: 10,
+      gameOver: false,
+      firstClick: true,
+      timer: 0,
+      timerInterval: null,
+      faceEl: null,
+      counterEl: null,
+      timerEl: null,
+      gridEl: null,
+      resetBtn: null
+    };
+
+    function initGame() {
+      game.gridEl = document.getElementById('mineGrid');
+      if (!game.gridEl) return;
+      game.faceEl = document.getElementById('mineFace');
+      game.counterEl = document.getElementById('mineCounter');
+      game.timerEl = document.getElementById('mineTimer');
+      game.resetBtn = document.getElementById('mineReset');
+
+      newGame();
+
+      game.faceEl.addEventListener('click', newGame);
+      game.resetBtn.addEventListener('click', newGame);
+
+      document.querySelectorAll('.mine-lvl-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.mine-lvl-btn').forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          game.level = btn.dataset.level;
+          newGame();
+        });
+      });
+    }
+
+    function newGame() {
+      var lv = LEVELS[game.level];
+      game.rows = lv.rows;
+      game.cols = lv.cols;
+      game.totalMines = lv.mines;
+      game.minesRemaining = lv.mines;
+      game.revealed = 0;
+      game.flagCount = 0;
+      game.gameOver = false;
+      game.firstClick = true;
+
+      if (game.timerInterval) {
+        clearInterval(game.timerInterval);
+        game.timerInterval = null;
+      }
+      game.timer = 0;
+      updateTimer();
+      updateCounter();
+
+      game.faceEl.textContent = '🙂';
+
+      // 初始化网格
+      game.grid = [];
+      for (var r = 0; r < game.rows; r++) {
+        game.grid[r] = [];
+        for (var c = 0; c < game.cols; c++) {
+          game.grid[r][c] = { mine: false, revealed: false, flagged: false, adjacent: 0 };
+        }
+      }
+
+      renderGrid();
+    }
+
+    function placeMines(safeR, safeC) {
+      var placed = 0;
+      while (placed < game.totalMines) {
+        var r = Math.floor(Math.random() * game.rows);
+        var c = Math.floor(Math.random() * game.cols);
+        if (game.grid[r][c].mine) continue;
+        // 第一次点击周围安全
+        if (Math.abs(r - safeR) <= 1 && Math.abs(c - safeC) <= 1) continue;
+        game.grid[r][c].mine = true;
+        placed++;
+      }
+
+      // 计算相邻雷数
+      for (var r = 0; r < game.rows; r++) {
+        for (var c = 0; c < game.cols; c++) {
+          if (game.grid[r][c].mine) continue;
+          var count = 0;
+          forEachNeighbor(r, c, function(nr, nc) {
+            if (game.grid[nr][nc].mine) count++;
+          });
+          game.grid[r][c].adjacent = count;
+        }
+      }
+    }
+
+    function forEachNeighbor(r, c, fn) {
+      for (var dr = -1; dr <= 1; dr++) {
+        for (var dc = -1; dc <= 1; dc++) {
+          if (dr === 0 && dc === 0) continue;
+          var nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < game.rows && nc >= 0 && nc < game.cols) {
+            fn(nr, nc);
+          }
+        }
+      }
+    }
+
+    function renderGrid() {
+      game.gridEl.innerHTML = '';
+      game.gridEl.style.gridTemplateColumns = 'repeat(' + game.cols + ', 36px)';
+
+      for (var r = 0; r < game.rows; r++) {
+        for (var c = 0; c < game.cols; c++) {
+          var cell = document.createElement('button');
+          cell.className = 'mine-cell mine-cell-hidden';
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+
+          cell.addEventListener('click', function() { handleClick(this); });
+          cell.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            handleRightClick(this);
+          });
+
+          // 触摸长按插旗
+          var longPressTimer = null;
+          cell.addEventListener('touchstart', function(e) {
+            var self = this;
+            longPressTimer = setTimeout(function() {
+              handleRightClick(self);
+            }, 500);
+          });
+          cell.addEventListener('touchend', function() {
+            clearTimeout(longPressTimer);
+          });
+          cell.addEventListener('touchmove', function() {
+            clearTimeout(longPressTimer);
+          });
+
+          game.gridEl.appendChild(cell);
+        }
+      }
+
+      // 响应式调整单元格大小
+      updateCellSize();
+    }
+
+    function updateCellSize() {
+      var isMobile = window.innerWidth < 600;
+      var size = isMobile ? 30 : 36;
+      if (game.cols > 20) size = isMobile ? 24 : 30;
+      if (game.cols > 25) size = isMobile ? 20 : 26;
+      game.gridEl.style.gridTemplateColumns = 'repeat(' + game.cols + ', ' + size + 'px)';
+      var cells = game.gridEl.querySelectorAll('.mine-cell');
+      cells.forEach(function(c) {
+        c.style.width = size + 'px';
+        c.style.height = size + 'px';
+        c.style.fontSize = (size * 0.42) + 'px';
+      });
+    }
+
+    function getCellEl(r, c) {
+      return game.gridEl.querySelector('[data-r="' + r + '"][data-c="' + c + '"]');
+    }
+
+    function handleClick(el) {
+      if (game.gameOver) return;
+      var r = parseInt(el.dataset.r), c = parseInt(el.dataset.c);
+      var data = game.grid[r][c];
+      if (data.flagged || data.revealed) return;
+
+      if (game.firstClick) {
+        placeMines(r, c);
+        game.firstClick = false;
+        startTimer();
+      }
+
+      if (data.mine) {
+        gameOver(false);
+        return;
+      }
+
+      reveal(r, c);
+      checkWin();
+    }
+
+    function handleRightClick(el) {
+      if (game.gameOver) return;
+      var r = parseInt(el.dataset.r), c = parseInt(el.dataset.c);
+      var data = game.grid[r][c];
+      if (data.revealed) return;
+
+      if (!data.flagged) {
+        data.flagged = true;
+        game.flagCount++;
+        game.minesRemaining = game.totalMines - game.flagCount;
+        updateCounter();
+        el.className = 'mine-cell mine-cell-flagged';
+        el.textContent = '🚩';
+      } else {
+        data.flagged = false;
+        game.flagCount--;
+        game.minesRemaining = game.totalMines - game.flagCount;
+        updateCounter();
+        el.className = 'mine-cell mine-cell-hidden';
+        el.textContent = '';
+      }
+    }
+
+    function reveal(r, c) {
+      var data = game.grid[r][c];
+      if (data.revealed || data.flagged || data.mine) return;
+      data.revealed = true;
+      game.revealed++;
+
+      var el = getCellEl(r, c);
+      if (!el) return;
+
+      if (data.adjacent === 0) {
+        el.className = 'mine-cell mine-cell-revealed mine-cell-empty';
+        el.textContent = '';
+        // 泛洪
+        forEachNeighbor(r, c, function(nr, nc) {
+          reveal(nr, nc);
+        });
+      } else {
+        el.className = 'mine-cell mine-cell-revealed mine-cell-n' + data.adjacent;
+        el.textContent = data.adjacent;
+      }
+    }
+
+    function gameOver(won) {
+      game.gameOver = true;
+      if (game.timerInterval) {
+        clearInterval(game.timerInterval);
+        game.timerInterval = null;
+      }
+
+      // 显示所有地雷
+      for (var r = 0; r < game.rows; r++) {
+        for (var c = 0; c < game.cols; c++) {
+          var data = game.grid[r][c];
+          var el = getCellEl(r, c);
+          if (!el) continue;
+          if (data.mine && !data.flagged) {
+            el.className = 'mine-cell mine-cell-mine';
+            el.textContent = '💥';
+          }
+          if (data.flagged && !data.mine) {
+            el.className = 'mine-cell mine-cell-mine';
+            el.textContent = '❌';
+          }
+        }
+      }
+
+      if (won) {
+        game.faceEl.textContent = '😎';
+        // 标记所有地雷为旗子
+        for (var r = 0; r < game.rows; r++) {
+          for (var c = 0; c < game.cols; c++) {
+            if (game.grid[r][c].mine) {
+              var el = getCellEl(r, c);
+              if (el) {
+                el.className = 'mine-cell mine-cell-flagged';
+                el.textContent = '🚩';
+              }
+            }
+          }
+        }
+      } else {
+        game.faceEl.textContent = '😵';
+        // 标记点中的雷
+        game.minesRemaining = 0;
+        updateCounter();
+      }
+    }
+
+    function checkWin() {
+      var totalSafe = game.rows * game.cols - game.totalMines;
+      if (game.revealed >= totalSafe) {
+        gameOver(true);
+      }
+    }
+
+    function startTimer() {
+      if (game.timerInterval) return;
+      game.timerInterval = setInterval(function() {
+        game.timer++;
+        if (game.timer > 999) game.timer = 999;
+        updateTimer();
+      }, 1000);
+    }
+
+    function updateTimer() {
+      if (!game.timerEl) return;
+      game.timerEl.textContent = String(game.timer).padStart(3, '0');
+    }
+
+    function updateCounter() {
+      if (!game.counterEl) return;
+      var val = Math.max(0, game.minesRemaining);
+      game.counterEl.textContent = String(val).padStart(3, '0');
+    }
+
+    // 等待 DOM 加载
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initGame);
+    } else {
+      initGame();
+    }
+
+    // 窗口大小变化时调整
+    window.addEventListener('resize', function() {
+      if (game.gridEl) updateCellSize();
+    });
+  })();
+

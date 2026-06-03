@@ -31,6 +31,7 @@
         <a href="#panorama" class="nav-link">全景展示</a>
         <a href="#facilities" class="nav-link">核心设施</a>
         <a href="#media" class="nav-link">影像记录</a>
+        <a href="#minesweeper" class="nav-link">基地娱乐</a>
         <a href="#timeline" class="nav-link">建设历程</a>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="菜单">
@@ -243,7 +244,39 @@
     </div>
   </section>
 
-  <!-- ==================== 建设历程 ==================== -->
+  
+  <!-- ==================== 基地娱乐 · 月面扫雷 ==================== -->
+  <section class="section" id="minesweeper">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">GAME</span>
+        <h2 class="section-title">月面扫雷</h2>
+        <p class="section-desc">经典扫雷游戏 · 月球基地特别版</p>
+      </div>
+      <div class="mine-wrapper">
+        <div class="mine-panel">
+          <div class="mine-header">
+            <div class="mine-counter" id="mineCounter">010</div>
+            <button class="mine-face" id="mineFace">🙂</button>
+            <div class="mine-timer" id="mineTimer">000</div>
+          </div>
+          <div class="mine-grid" id="mineGrid"></div>
+          <div class="mine-footer">
+            <span class="mine-hint">🖱 左键揭开 · 右键插旗</span>
+            <div class="mine-levels">
+              <button class="mine-lvl-btn active" data-level="easy">初级</button>
+              <button class="mine-lvl-btn" data-level="medium">中级</button>
+              <button class="mine-lvl-btn" data-level="hard">高级</button>
+            </div>
+            <button class="mine-reset-btn" id="mineReset">🔄 重新开局</button>
+          </div>
+        </div>
+      </div>
+      <p class="media-notice">&#127769; 在月球基地休憩之余，来一局经典扫雷放松一下吧</p>
+    </div>
+  </section>
+
+<!-- ==================== 建设历程 ==================== -->
   <section class="section" id="timeline">
     <div class="container">
       <div class="section-header">
@@ -349,3 +382,8 @@
   <script src="script.js"></script>
 </body>
 </html>
+
+
+
+
+
